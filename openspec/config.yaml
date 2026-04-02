@@ -8,6 +8,24 @@ schema: spec-driven
 #     Tech stack: TypeScript, React, Node.js
 #     We use conventional commits
 #     Domain: e-commerce platform
+context: |
+  Project: agent-coldstart-analyzer
+  This repository is a standalone tool for analyzing local agent transcript history.
+  Vision: identify large cold-start intervals between two user inputs where the agent spends significant budget on self-directed exploration before making progress.
+  Version 1 scope is intentionally narrow:
+  - support only Claude Code and Codex local transcript formats
+  - detect cold-start intervals only
+  - output CLI reports only
+  - prefer deterministic parsing and heuristic scoring over LLM-heavy analysis
+  Non-goals for early changes:
+  - no GUI or web UI
+  - no automatic AGENTS.md or OpenSpec recommendation generation
+  - no generic multi-agent evaluation platform
+  - no deep semantic reasoning unless cheap structural signals are insufficient
+  Design bias:
+  - parse structure first, interpret second
+  - use file paths, event types, tool categories, byte counts, and subagent activity as primary signals
+  - keep proposals and implementations tightly scoped
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
