@@ -118,6 +118,84 @@ public sealed class IntervalResult
     public int SubagentCount { get; set; }
 }
 
+public sealed class ScanRangeReport
+{
+    [JsonPropertyName("time_window")]
+    public required ScanTimeWindow TimeWindow { get; set; }
+
+    [JsonPropertyName("project_path")]
+    public required string ProjectPath { get; set; }
+
+    [JsonPropertyName("sources")]
+    public required ScanSources Sources { get; set; }
+
+    [JsonPropertyName("failures")]
+    public required List<ScanFailure> Failures { get; set; }
+}
+
+public sealed class ScanTimeWindow
+{
+    [JsonPropertyName("from")]
+    public required string From { get; set; }
+
+    [JsonPropertyName("to")]
+    public required string To { get; set; }
+}
+
+public sealed class ScanSources
+{
+    [JsonPropertyName("claude")]
+    public required ScanSourceReport Claude { get; set; }
+
+    [JsonPropertyName("codex")]
+    public required ScanSourceReport Codex { get; set; }
+}
+
+public sealed class ScanSourceReport
+{
+    [JsonPropertyName("session_count")]
+    public int SessionCount { get; set; }
+
+    [JsonPropertyName("interval_count")]
+    public int IntervalCount { get; set; }
+
+    [JsonPropertyName("ranked_sessions")]
+    public required List<RankedSession> RankedSessions { get; set; }
+}
+
+public sealed class RankedSession
+{
+    [JsonPropertyName("session_id")]
+    public required string SessionId { get; set; }
+
+    [JsonPropertyName("session_time")]
+    public required string SessionTime { get; set; }
+
+    [JsonPropertyName("transcript_path")]
+    public required string TranscriptPath { get; set; }
+
+    [JsonPropertyName("session_score")]
+    public long SessionScore { get; set; }
+
+    [JsonPropertyName("interval_count")]
+    public int IntervalCount { get; set; }
+
+    [JsonPropertyName("representative_interval")]
+    public required IntervalResult RepresentativeInterval { get; set; }
+}
+
+public sealed class ScanFailure
+{
+    [JsonPropertyName("source")]
+    public required string Source { get; set; }
+
+    [JsonPropertyName("transcript_path")]
+    public required string TranscriptPath { get; set; }
+
+    [JsonPropertyName("error")]
+    public required string Error { get; set; }
+}
+
 // ---- Internal interval representation ----
 
 public sealed class ParsedInterval
@@ -140,5 +218,6 @@ public sealed class ParsedInterval
 [JsonSerializable(typeof(CodexTokenInfo))]
 [JsonSerializable(typeof(IntervalResult))]
 [JsonSerializable(typeof(List<IntervalResult>))]
+[JsonSerializable(typeof(ScanRangeReport))]
 [JsonSourceGenerationOptions(WriteIndented = true)]
 public partial class AppJsonContext : JsonSerializerContext { }
