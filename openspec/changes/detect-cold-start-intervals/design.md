@@ -1,5 +1,13 @@
 # detect-cold-start-intervals Design
 
+## Design Principles
+
+- Parse structure first, interpret second.
+- Use code to detect suspicious intervals before asking an LLM to explain them.
+- Prefer cheap signals such as event types, command kinds, file paths, byte counts, and subagent activity.
+- Keep reports grep-friendly and suitable for terminal use.
+- Avoid speculative abstractions for future transcript providers until they are needed.
+
 ## Overview
 
 Version 1 is the first stage in a two-stage pipeline. Its job is candidate detection: find intervals that look expensive, so that a future LLM-based stage can determine which are genuine cold starts and why.
