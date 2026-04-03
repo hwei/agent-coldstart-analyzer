@@ -9,11 +9,13 @@
 
 - [ ] 2.1 Define and serialize the scan report structure with time window, project path, per-source session counts, ranked sessions, and failures.
 - [ ] 2.2 Implement per-source session ranking using each session's highest `cold_start_cost_tokens` interval as the representative interval, with `burden_ratio` as the tie-breaker.
-- [ ] 2.3 Decide the final disposition of the prototype script after migration work: remove it or keep it only as change-local reference material.
-- [ ] 2.4 Add regression coverage for session-based ranking, source separation, and failure recording.
+- [ ] 2.3 Keep the scan report centered on `ranked_sessions` and avoid derived `reason_flags` in this change.
+- [ ] 2.4 Decide the final disposition of the prototype script after migration work: remove it or keep it only as change-local reference material.
+- [ ] 2.5 Add regression coverage for session-based ranking, source separation, and failure recording.
 
 ## 3. Workflow Help
 
 - [ ] 3.1 Add built-in workflow help surfaces for `suspicious-interval-triage` and `doc-gap-review`.
-- [ ] 3.2 Write stable canonical help content for both workflows, including inputs, core rules, steps, and output expectations.
-- [ ] 3.3 Add validation coverage to ensure workflow help remains accessible and aligned with the scan report model.
+- [ ] 3.2 Use `references/workflow-help-drafts.md` as the canonical draft source when writing the built-in help content.
+- [ ] 3.3 Write stable canonical help content for both workflows, including inputs, core rules, steps, and output expectations.
+- [ ] 3.4 Add validation coverage to ensure workflow help remains accessible and aligned with the scan report model.

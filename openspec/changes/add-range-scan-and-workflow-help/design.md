@@ -60,6 +60,10 @@ Alternative considered:
 
 The new command will produce a scan report with a stable top-level structure: time window, project path, per-source ranked sessions, and failures. This report type exists alongside the existing single-transcript interval report.
 
+The scan report should be centered on `ranked_sessions`, not on a full flat interval list. A representative interval is still included inside each ranked session, but the product's triage entry point is session ranking.
+
+This change also intentionally avoids derived labels such as `reason_flags`. The report should preserve raw deterministic metrics (`cold_start_cost_tokens`, `burden_ratio`, `subagent_count`) and the stable session ranking rule, without introducing lightweight tags that imply more explanatory certainty than the deterministic model actually provides.
+
 Alternative considered:
 - Reuse the interval report format and append more fields. Rejected because it keeps the output centered on intervals when the new product behavior is centered on sessions.
 
@@ -70,6 +74,14 @@ The existing Python prototype remains under this change's `prototypes/` director
 Alternative considered:
 - Leave the prototype in the repository-wide `tools/` directory. Rejected because it makes a change-local exploration artifact look like a maintained product tool.
 - Elevate the prototype script itself into the product contract. Rejected because the contract for this change is the `scan range` command, the scan report schema, and the built-in workflow help, not the exploratory Python wrapper.
+
+### 7. Store workflow help drafts in the change for direct reuse during apply
+
+The change includes a dedicated draft file at `references/workflow-help-drafts.md`. Its purpose is to preserve the intended workflow text and structure so a future apply session can copy and adapt it directly into the product help implementation without reconstructing the workflow from design prose alone.
+
+Alternative considered:
+- Keep workflow help content only as prose in `design.md`. Rejected because apply work would still need to reverse-engineer concrete help text from design intent.
+- Put workflow help drafts directly into the behavior specs. Rejected because the specs should define requirements, not carry long-form help copy.
 
 ## Risks / Trade-offs
 
