@@ -23,7 +23,7 @@ The repository already has a working prototype of that layer in `openspec/change
 
 ### 1. Add a `scan range` command instead of making `recent` the primary model
 
-The CLI will expose a time-range scan surface whose core inputs are `--from`, `--to`, and `--project-path`. Relative shortcuts such as "recent N days" can be layered later, but the product model should remain absolute time ranges because they are easier to reproduce, compare, and encode in reports.
+The CLI will expose a time-range scan surface whose core inputs are `--from`, `--to` (both `YYYY-MM-DD` dates; see Decision 9), and `--project-path`. Relative shortcuts such as "recent N days" can be layered later, but the product model should remain absolute time ranges because they are easier to reproduce, compare, and encode in reports.
 
 Alternative considered:
 - A `scan recent --days N` surface as the primary command. Rejected because it hides the real time window and makes report comparison less explicit.
@@ -69,7 +69,7 @@ Alternative considered:
 
 ### 6. Keep the prototype script change-local and non-canonical
 
-The existing Python prototype remains under this change's `prototypes/` directory as implementation input and historical evidence that the workflow is feasible. It is not part of the long-term product surface, and its current command-line shape and report structure are not product contracts. During apply work, useful deterministic logic may be migrated from the prototype into the formal CLI implementation, after which the prototype can be retained only as a change-local reference or removed.
+The existing Python prototype remains under this change's `prototypes/` directory as implementation input and historical evidence that the workflow is feasible. It is not part of the long-term product surface, and its current command-line shape and report structure are not product contracts. During apply work, useful deterministic logic is migrated from the prototype into the formal CLI implementation; the prototype itself stays in the change directory and archives with the change.
 
 Alternative considered:
 - Leave the prototype in the repository-wide `tools/` directory. Rejected because it makes a change-local exploration artifact look like a maintained product tool.
@@ -82,6 +82,33 @@ The change includes a dedicated draft file at `references/workflow-help-drafts.m
 Alternative considered:
 - Keep workflow help content only as prose in `design.md`. Rejected because apply work would still need to reverse-engineer concrete help text from design intent.
 - Put workflow help drafts directly into the behavior specs. Rejected because the specs should define requirements, not carry long-form help copy.
+
+### 8. Expose workflow help via `coldstart help <workflow-name>`
+
+Workflow help is accessed through a dedicated `help` subcommand, e.g., `coldstart help suspicious-session-triage` and `coldstart help doc-gap-review`. This keeps help discoverable without adding flags to the scan command and provides a natural extension point for future workflow topics.
+
+Alternative considered:
+- A `--help-workflow` flag on `scan range`. Rejected because it conflates two distinct operations (scanning and reading guidance) and makes the help surface harder to extend independently.
+
+### 9. Use date-only inputs for `--from` and `--to`
+
+The `--from` and `--to` flags accept dates in `YYYY-MM-DD` format. `--to` defaults to today when omitted. The system interprets these as local calendar dates, scanning transcripts whose session time falls within the resulting day range.
+
+Alternative considered:
+- Full ISO 8601 datetime with timezone. Rejected because cold-start review operates at day granularity; sub-day precision adds input complexity without meaningful benefit.
+
+### 10. Provide an optional `--min-cost` flag for filtering ranked sessions
+
+The `scan range` command accepts an optional `--min-cost` flag. When provided, sessions whose highest-cost interval falls below the threshold are excluded from `ranked_sessions`. When omitted, no minimum cost filter is applied and all sessions with at least one detected interval appear in the ranked output.
+
+This keeps the default behavior simple (show everything ranked) while giving users a way to reduce noise when scanning large time ranges.
+
+Alternative considered:
+- Always require a threshold. Rejected because a sensible default threshold would need calibration data the product does not yet have; better to let users discover their own threshold through initial unfiltered scans.
+
+### 11. Workflow output contracts serve both human reviewers and future automated consumers
+
+The workflow help documents define structured output contracts (e.g., `root_cause_guess`, `doc_gap_candidates`, `confidence`) that are designed to be useful both for human reviewers writing notes and for future LLM-based skill pipelines that consume these workflows programmatically. This dual-audience design is intentional: it keeps the workflow help stable enough for export without requiring a separate machine-oriented format later.
 
 ## Risks / Trade-offs
 

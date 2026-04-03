@@ -2,7 +2,7 @@
 
 This file contains the canonical draft text for the built-in workflow help introduced by this change. It is change-local reference material for apply work. The product contract remains the workflow-help spec and the final CLI help surface.
 
-## Workflow: suspicious-interval-triage
+## Workflow: suspicious-session-triage
 
 ### Purpose
 Select a small number of representative suspicious sessions from a scan report.
@@ -42,6 +42,8 @@ For each selected session, record:
 - session_id
 - why selected
 - representative_interval summary
+
+These output contracts are structured so that both human reviewers and future automated consumers (e.g., LLM-based skill pipelines) can use the same format without translation.
 
 ### Failure Modes
 - active transcript file locked
@@ -96,3 +98,5 @@ Return:
 - non_doc_factors
 - recommended_doc_targets
 - confidence
+
+These output contracts are structured so that both human reviewers and future automated consumers (e.g., LLM-based skill pipelines) can use the same format without translation.
