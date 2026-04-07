@@ -8,6 +8,19 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <PublishAot>true</PublishAot>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>coldstart-analyzer</AssemblyName>
+    <RootNamespace>ColdStartAnalyzer</RootNamespace>
+    <AssemblyTitle>coldstart-analyzer</AssemblyTitle>
+    <Product>coldstart-analyzer</Product>
+    <Description>Analyze agent transcript history to identify expensive cold-start intervals.</Description>
+    <Authors>hwei</Authors>
+    <RepositoryUrl>https://github.com/hwei/agent-coldstart-analyzer</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/hwei/agent-coldstart-analyzer</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
   </PropertyGroup>
 
 

@@ -18,6 +18,9 @@ public static class WorkflowHelpCatalog
     private const string SuspiciousSessionTriage = """
 Workflow: suspicious-session-triage
 
+Invocation
+- coldstart-analyzer help suspicious-session-triage
+
 Purpose
 - Select a small number of representative suspicious sessions from a scan report.
 
@@ -50,6 +53,9 @@ Output Expectations
 
     private const string DocGapReview = """
 Workflow: doc-gap-review
+
+Invocation
+- coldstart-analyzer help doc-gap-review
 
 Purpose
 - Judge whether a suspicious session likely reflects missing or weak project documentation.
